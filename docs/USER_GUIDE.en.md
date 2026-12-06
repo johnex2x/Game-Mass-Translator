@@ -202,7 +202,7 @@ The standard route writes a sidecar dictionary and the required `AutoTranslatorC
 
 ### 6.3 Naninovel and Unity Mono
 
-Naninovel direct mode validates bundles, catalogs, bridges, and fonts in staging before writing `*_Data/StreamingAssets/aa`. The first IL2CPP launch may take one or two minutes to build interop caches. Mono static patching rebuilds from a `.gmt-pristine` backup and verifies each replacement; unexpected content stops the operation.
+Naninovel direct mode is used only for IL2CPP x64 games; other Naninovel games, such as Mono builds, get a general Unity/XUnity project and install as in 6.2. Direct mode validates bundles, catalogs, bridges, and fonts in staging before writing `*_Data/StreamingAssets/aa`. The first IL2CPP launch may take one or two minutes to build interop caches. Mono static patching rebuilds from a `.gmt-pristine` backup and verifies each replacement; unexpected content stops the operation.
 
 ### 6.4 Translator++ and MTool
 

@@ -202,7 +202,7 @@ Game Mass Translator 會把遊戲文字和必要的來源快照整理成一個 `
 
 ### 6.3 Naninovel 與 Unity Mono
 
-Naninovel 直接模式會在 staging 驗證 bundle、catalog、bridge 與字型，成功後才寫入 `*_Data/StreamingAssets/aa`；首次 IL2CPP 啟動可能需要一至兩分鐘建立互通快取。Mono 靜態修補則從 `.gmt-pristine` 備份重建並逐項驗證，遇到非預期內容會中止。
+Naninovel 直接模式只用於 IL2CPP x64 遊戲；其他 Naninovel 遊戲（例如 Mono）會建立一般 Unity／XUnity 專案，照 6.2 安裝。直接模式會在 staging 驗證 bundle、catalog、bridge 與字型，成功後才寫入 `*_Data/StreamingAssets/aa`；首次 IL2CPP 啟動可能需要一至兩分鐘建立互通快取。Mono 靜態修補則從 `.gmt-pristine` 備份重建並逐項驗證，遇到非預期內容會中止。
 
 ### 6.4 Translator++ 與 MTool
 
