@@ -123,6 +123,12 @@ All four methods share batch validation, glossary accumulation, and the rule tha
 
 Click **CLI Automatic Translation…** in the web batch window. Refresh detection, choose an official CLI that you installed and signed into yourself (Claude Code, Codex CLI, Grok Build, OpenCode, or Google Antigravity), then choose the current range or whole project, per-batch entry and character limits, and retry count.
 
+CLI and API jobs allow 0–10 format retries after the first attempt (default 2). Under **After retries**, choose **Pause** (default), **Ask to reduce batch size**, or **Reduce automatically**. The limit drops to 80% of the entries actually sent. It halves if both latest replies returned at most half the entries and missing IDs were the only error. Explicit API truncation triggers the selected action immediately, with a 50% reduction if enabled. Smaller batches restart at the first unsaved entry and may cost more. The lower limit stays with this job across resumes. If the batch cannot shrink further, the job pauses with all remaining entries pending.
+
+To retranslate flagged lines, select issues with Ctrl or Shift in Diagnostics and confirm **Mark for retranslation (X)**. Keep the resulting view open and choose **X in current view** in CLI, API, or Agent translation. Alternatively, select rows in the main table (Ctrl+A spans pages) and choose **Selected entries only**. Check the V count before confirming. Successful translation replaces the old text and clears V/X. Both modes exclude I.
+
+API reconnect attempts are off by default. Set 0–10 attempts with a delay of 1–600 seconds (default 30). Resending after a disconnect or timeout may incur duplicate charges. You can pause or stop during the countdown. Resuming uses the job’s saved settings.
+
 ![「CLI 自動翻譯」(CLI Automatic Translation): confirm the backend, range, batch limits, and retries](../assets/06-cli-automatic.jpg)
 
 Detection reads versions only; it does not send a translation request. The consent message lists the source text, prompt, and matching terms that will be sent, not the complete `.rpytrans` database. The project is temporarily read-only while running. A failed batch is never partially written. Sign-in, allowance, timeout, and network failures pause without pretending to skip entries. Progress is stored in `.rpytrans` and can resume; automatic translations still require manual review and V marks.
