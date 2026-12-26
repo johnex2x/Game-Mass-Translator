@@ -2,7 +2,7 @@
 
 ## 繁體中文
 
-Game Mass Translator 沒有帳號系統、遙測、廣告或自動更新。工具不會把 `.rpytrans`、遊戲檔案、翻譯內容或診斷資料上傳給 Johnex2x。
+Game Mass Translator 沒有帳號系統、遙測或廣告，也不會在你沒有按下安裝時自行更新。工具不會把 `.rpytrans`、遊戲檔案、翻譯內容或診斷資料上傳給 Johnex2x。
 
 只有在你確認特定流程後，程式才會向固定來源發出下載要求，例如：
 
@@ -11,6 +11,12 @@ Game Mass Translator 沒有帳號系統、遙測、廣告或自動更新。工�
 - MoeFont `yozai` 字型壓縮檔。
 
 下載內容會以程式內釘定的 URL、版本與 SHA-256 驗證。解壓時會拒絕不安全路徑。系統 7-Zip 是你自行安裝的第三方程式，工具不會替你下載或安裝它。
+
+### 檢查與安裝新版
+
+- 第一次啟動時，程式會問你要不要在每次啟動時檢查新版。同意之前不會自動連線；之後可在「工具 → 啟動時檢查新版」隨時更改。按主視窗右上角的版本號，也會立即檢查一次。
+- 檢查時，程式只開啟 GitHub（`github.com`）上本工具的最新版本頁面，取得版本號。請求只帶程式名稱，不含你目前的版本、翻譯內容、專案或帳號資料。如同任何網路連線，GitHub 會看到你的 IP 位址。
+- 發現新版時，只會在版本號旁顯示驚嘆號。**你點下去後才會下載**：程式從 GitHub 官方 Release 取得 ZIP，核對該 Release 公布的 SHA-256，再把新版 EXE 放在目前 EXE 的同一個資料夾，授權與聲明文件放在 `licenses\<版本>`。既有檔案不會被覆寫或刪除，舊版會保留；重新開啟前會再問你一次。
 
 ### 手動網頁與 Agent 翻譯
 
@@ -44,7 +50,7 @@ Game Mass Translator 沒有帳號系統、遙測、廣告或自動更新。工�
 
 ## English
 
-Game Mass Translator has no account system, telemetry, advertising, or automatic updater. It does not upload `.rpytrans` files, game files, translations, or diagnostic data to Johnex2x.
+Game Mass Translator has no account system, telemetry, or advertising, and it never updates itself unless you click to install. It does not upload `.rpytrans` files, game files, translations, or diagnostic data to Johnex2x.
 
 Only after you confirm a specific workflow does the program download from fixed sources, such as:
 
@@ -53,6 +59,12 @@ Only after you confirm a specific workflow does the program download from fixed 
 - MoeFont `yozai` font archives.
 
 Downloads are checked against pinned URLs, versions, and SHA-256 values. Unsafe archive paths are rejected. System 7-Zip is a third-party program that you install yourself; the tool does not download or install it for you.
+
+### Checking for and installing new versions
+
+- On first start, the program asks whether to check for a new version each time it starts. It does not connect on its own before you agree, and you can change this at any time under **Tools → Check for New Version at Startup**. Clicking the version number at the top right of the main window also checks once.
+- A check only opens this tool's latest-release page on GitHub (`github.com`) to get the version number. The request carries the program name and nothing about your current version, translations, projects, or accounts. As with any connection, GitHub sees your IP address.
+- When there is a new version, the program only shows an exclamation mark next to the version number. **It downloads only after you click it**: it gets the ZIP from the official GitHub Release, checks it against the SHA-256 published with that Release, and puts the new EXE in the same folder as the current EXE, with the licence and notice files in `licenses\<version>`. Existing files are not overwritten or deleted, the old version is kept, and you are asked again before the program restarts.
 
 ### Manual web and Agent translation
 

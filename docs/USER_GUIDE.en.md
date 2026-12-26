@@ -31,6 +31,7 @@ This section is the full beginner path: create a project, translate batches manu
 2. Click the create-project toolbar button, or open **File → Create Project from Game…**.
 3. Choose the project type first: MTool (`ManualTransFile.json`), Translator++ (`.trans`), Unity, or Ren'Py. For games, select the game root — not a save-game subfolder.
 4. After a matching file or folder is chosen, the tool starts that type's create flow immediately.
+5. After confirming the translation direction, choose where to save the project file. The default is next to the game folder; a different folder is remembered. Existing files are never overwritten, and the project cannot be saved inside the game folder.
 
 Appearance and interface language are separate settings. Use **View → Dark Mode** (檢視 → 深色模式) to switch to the Slate dark appearance. It applies to the main window, currently open text editors, and dialogs opened afterward. The settings `appearance` value is saved independently of interface language, so it is restored on later launches.
 
@@ -49,7 +50,7 @@ The **Source** column is the game snapshot; **Translation** is what you may writ
 ### Step 4: Generate a manual batch
 
 1. Click **Web Batch Translation** on the toolbar.
-2. Set **Maximum source characters**. An entry is never split; the batch follows the current tree, filter, and status range.
+2. Set **Maximum characters**. An entry is never split; the batch follows the current tree, filter, and status range.
 3. For the first batch, leave **Append prompt** and **Append glossary** enabled. The prompt describes the direction and format rules; the glossary adds matching terminology.
 4. Click **Copy** and paste the complete batch into the web AI service you use (for example, Gemini).
 
@@ -92,6 +93,8 @@ The basic success condition is a successful summary, the correct in-game languag
 
 The left file tree, context/source/translation filters, and status dropdown form one **current range**. The table, Ctrl+A, search and replace, and web batches all use it. Check the count and range shown in the pager before applying a bulk action.
 
+When the status dropdown is set to anything other than **All**, the left tree shows how many entries match next to each file and folder that contains that status; the rest turn grey. The background matches the main table: blue for Translated, Unconfirmed; green for Confirmed V; orange for Unsure X; red for Ignored I. **Translated** has no colour of its own, and **Untranslated** and **Pending** are white in light mode.
+
 ### 3.2 Editing rules
 
 - The Source column is a snapshot and cannot be edited directly. When the source changes, create a new project and use **Tools → Import Translations → Import Translations from Another Project…** to bring back translations for review.
@@ -121,7 +124,7 @@ All four methods share batch validation, glossary accumulation, and the rule tha
 
 ### 4.1 CLI automatic translation (optional)
 
-Click **CLI Automatic Translation…** in the web batch window. Refresh detection, choose an official CLI that you installed and signed into yourself (Claude Code, Codex CLI, Grok Build, OpenCode, or Google Antigravity), then choose the current range or whole project, per-batch entry and character limits, and retry count.
+Click **Auto-translate (CLI/API)** on the main toolbar, or **Auto-translate (CLI/API)…** in the web batch window. Refresh detection, choose an official CLI that you installed and signed into yourself (Claude Code, Codex CLI, Grok Build, OpenCode, or Google Antigravity), then choose the current range or whole project, per-batch entry and character limits, and retry count.
 
 CLI and API jobs allow 0–10 format retries after the first attempt (default 2). Under **After retries**, choose **Pause** (default), **Ask to reduce batch size**, or **Reduce automatically**. The limit drops to 80% of the entries actually sent. It halves if both latest replies returned at most half the entries and missing IDs were the only error. Explicit API truncation triggers the selected action immediately, with a 50% reduction if enabled. Smaller batches restart at the first unsaved entry and may cost more. The lower limit stays with this job across resumes. If the batch cannot shrink further, the job pauses with all remaining entries pending.
 
@@ -155,7 +158,7 @@ The other rules match the CLI route: a batch that fails validation is never part
 
 ### 4.3 Agent automatic translation (optional)
 
-On first use, click **Install Agent Skill…** in the Agent window and approve installation into the Claude Code, Codex CLI, or OpenCode skill directory. Then click **Agent Automatic Translation…** in the web batch window, confirm the project's source and target languages, choose the range, limits, and retries, and click **Create and Wait for Agent**. **Copy Task Prompt** uses the project's confirmed language direction.
+On first use, click **Install Agent Skill…** in the Agent window and approve installation into the Claude Code, Codex CLI, or OpenCode skill directory. Then click **Agent Auto-translate** on the main toolbar (or **Agent Auto-translate…** in the web batch window), confirm the project's source and target languages, choose the range, limits, and retries, and click **Create and Wait for Agent**. **Copy Task Prompt** uses the project's confirmed language direction.
 
 ![「Agent 自動翻譯」(Agent Automatic Translation): create a job and wait for the external agent to claim batches](../assets/07-agent-automatic.jpg)
 
@@ -165,7 +168,7 @@ The tool exposes pending batches, validates submissions, and reports progress th
 
 ### 5.1 Edit the prompt
 
-Click **Edit Prompt…** in the web batch window to choose the target language, inspect available variables, preview the rendered prompt, and save a project prompt. Common variables include `${source_language_name}`, `${source_language_code}`, `${target_language_name}`, `${target_language_code}`, `${target_style}`, and `${engine_format_rules}`.
+Click **Edit Prompt** on the main toolbar (or **Edit Prompt…** in the web batch window) to choose the target language, inspect available variables, preview the rendered prompt, and save a project prompt. Common variables include `${source_language_name}`, `${source_language_code}`, `${target_language_name}`, `${target_language_code}`, `${target_style}`, and `${engine_format_rules}`.
 
 ![「編輯提示詞」(Edit Prompt): inspect variables, style instructions, and fixed format rules](../assets/08-edit-prompt.jpg)
 
@@ -238,6 +241,8 @@ Confirm that you have the right to distribute the translation and support files.
 
 ## 9. Troubleshooting, privacy, and safety
 
+**Updating to a new version.** The top right of the main window normally shows the current version. When there is a new one, a small exclamation mark appears next to it, and pointing at it shows the new version number. Click it to download, verify, and install the new version; the program then asks whether to close and open it. Before restarting, save your edits and let automatic translation finish. The program does not restart while an installation, packaging, or project creation is running; click the version number again when it is done. The new EXE is placed next to the old one, which is kept. Existing shortcuts still open the old version, so use the new EXE from now on. On first start the program asks whether to check automatically; change this under **Tools → Check for New Version at Startup**, or click the version number at any time to check manually.
+
 **Windows shows Unknown Publisher.** The public EXE is unsigned. Download from the official Release again and verify the ZIP SHA-256; do not disable security features.
 
 **The game has no translation.** Confirm that entries are V, the language direction and engine route are correct, then inspect the installation summary and BepInEx/game logs.
@@ -248,4 +253,4 @@ Confirm that you have the right to distribute the translation and support files.
 
 **Installation is refused after a game update.** This is usually drift or a baseline mismatch. Keep the old project and backup, create a project for the new version, and import only translations you can review again.
 
-There is no telemetry, account system, or automatic updater. Unity runtime and font downloads happen only after explicit confirmation and are hash-verified. Whether text is sent through a web AI, CLI, API, or Agent depends on the service you choose. Use [GitHub Issues](https://github.com/johnex2x/Game-Mass-Translator/issues) for public reports after removing game content, private paths, and secrets; use the [private security channel](../SECURITY.md) for vulnerabilities.
+There is no telemetry or account system. Checking for a new version at startup requires your consent; new versions, Unity runtime files, and fonts are downloaded only after explicit confirmation and are hash-verified. Whether text is sent through a web AI, CLI, API, or Agent depends on the service you choose. Use [GitHub Issues](https://github.com/johnex2x/Game-Mass-Translator/issues) for public reports after removing game content, private paths, and secrets; use the [private security channel](../SECURITY.md) for vulnerabilities.

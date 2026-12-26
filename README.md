@@ -6,14 +6,14 @@
 
 Game Mass Translator 是 Windows 桌面工具，將 Ren'Py、Unity／XUnity.AutoTranslator、Unity／Naninovel、Translator++ `.trans`、MTool JSON 與 Weblate / WebExtension JSON 的遊戲文字整理成可追蹤的 `.rpytrans` 專案，讓你翻譯、審核，再安裝到自己的遊戲或輸出玩家包。
 
-目前公開版本：**1.8.8.2**（Windows 11 x64 驗證）。
+目前公開版本：**1.8.8.3**（Windows 11 x64 驗證）。
 
 ### 下載與安全啟動
 
-請只從 [官方 Releases](https://github.com/johnex2x/Game-Mass-Translator/releases) 下載 ZIP。下載後先在 Release 頁面核對 SHA-256 與檔案大小，再解壓縮並執行 `Game Mass Translator 1.8.8.2.exe`：
+請只從 [官方 Releases](https://github.com/johnex2x/Game-Mass-Translator/releases) 下載 ZIP。下載後先在 Release 頁面核對 SHA-256 與檔案大小，再解壓縮並執行 `Game Mass Translator 1.8.8.3.exe`：
 
 ```powershell
-Get-FileHash ".\Game-Mass-Translator-v1.8.8.2-win-x64.zip" -Algorithm SHA256
+Get-FileHash ".\Game-Mass-Translator-v1.8.8.3-win-x64.zip" -Algorithm SHA256
 ```
 
 初始公開版本未簽署，Windows 可能顯示 Unknown Publisher 或 SmartScreen 警告。請核對雜湊，不要為了繞過警告而停用 Windows 安全功能。
@@ -43,7 +43,8 @@ Get-FileHash ".\Game-Mass-Translator-v1.8.8.2-win-x64.zip" -Algorithm SHA256
 - Ren'Py、一般 Unity/XUnity 與 MTool／Translator++ 的基本翻譯不需要 Python 或 .NET 開發工具。
 - Unity Naninovel 直接模式與 Unity Mono 靜態修補是進階流程；它們只在工具確認目標結構後才會提供。
 - Unity 的字型流程可能需要系統 7-Zip。工具不會偷偷安裝 7-Zip；需要時會提供 [官方下載頁](https://www.7-zip.org/download.html)。
-- 工具沒有遙測或自動更新。只有在你明確確認 Unity runtime、字型或相關安裝流程後，才會從固定官方來源下載並驗證 SHA-256。
+- 工具沒有遙測。你同意後，它會在啟動時向 GitHub 查詢有沒有新版；有新版時右上角會顯示通知，按下才會下載安裝。
+- Unity runtime、字型或相關安裝流程也要你明確確認後，才會從固定官方來源下載。所有下載都會驗證 SHA-256。
 
 ### 資料安全與網路
 
@@ -64,14 +65,14 @@ Get-FileHash ".\Game-Mass-Translator-v1.8.8.2-win-x64.zip" -Algorithm SHA256
 
 Game Mass Translator is a Windows desktop tool that turns text from Ren'Py, Unity/XUnity.AutoTranslator, Unity/Naninovel, Translator++ `.trans`, MTool JSON, and Weblate / WebExtension JSON projects into a traceable `.rpytrans` project. You can translate, review, install to your own game, or export a player package.
 
-Current public version: **1.8.8.2**, validated on Windows 11 x64.
+Current public version: **1.8.8.3**, validated on Windows 11 x64.
 
 ### Download and safe startup
 
-Download the ZIP only from the [official Releases](https://github.com/johnex2x/Game-Mass-Translator/releases). Compare the SHA-256 and file size shown on the Release page before extracting and running `Game Mass Translator 1.8.8.2.exe`:
+Download the ZIP only from the [official Releases](https://github.com/johnex2x/Game-Mass-Translator/releases). Compare the SHA-256 and file size shown on the Release page before extracting and running `Game Mass Translator 1.8.8.3.exe`:
 
 ```powershell
-Get-FileHash ".\Game-Mass-Translator-v1.8.8.2-win-x64.zip" -Algorithm SHA256
+Get-FileHash ".\Game-Mass-Translator-v1.8.8.3-win-x64.zip" -Algorithm SHA256
 ```
 
 The initial public build is unsigned, so Windows may show Unknown Publisher or a SmartScreen warning. Verify the hash; do not disable Windows security features to bypass the warning.
@@ -101,7 +102,8 @@ For the complete step-by-step guide, engine routing, and troubleshooting, read:
 - Basic Ren'Py, standard Unity/XUnity, MTool, and Translator++ translation does not require Python or .NET development tools.
 - Unity Naninovel direct mode and Unity Mono static patching are advanced paths offered only after the tool verifies the target structure.
 - Unity font workflows may require system 7-Zip. The tool does not silently install it; when needed it links to the [official download page](https://www.7-zip.org/download.html).
-- There is no telemetry or automatic updater. Downloads happen only after you explicitly confirm a Unity runtime, font, or related installation flow, and are SHA-256 verified from fixed official sources.
+- There is no telemetry. If you agree, the tool asks GitHub for a new version at startup; a notice appears at the top right, and nothing is downloaded or installed until you click it.
+- Unity runtime, font, and related downloads also happen only after you explicitly confirm them, from fixed official sources. Every download is SHA-256 verified.
 
 ### Data safety and network behavior
 
