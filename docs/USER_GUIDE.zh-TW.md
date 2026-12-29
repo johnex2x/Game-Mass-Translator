@@ -29,7 +29,7 @@ Game Mass Translator 會把遊戲文字和必要的來源快照整理成一個 `
 
 1. 從官方 ZIP 解壓縮後執行版本化的 EXE。
 2. 按工具列最左邊的建立圖示，或開啟「檔案 → 從遊戲建立專案…」。
-3. 先選擇專案類型：MTool 選 `ManualTransFile.json`、Translator++ 選 `.trans`、Unity 或 Ren'Py 選遊戲根目錄。不要選到只包含某個存檔的子資料夾。
+3. 先選擇專案類型：MTool 選 `ManualTransFile.json`、Translator++ 選 `.trans`、Flash SWF 選遊戲的 `.exe` 或 `.swf`、Unity 或 Ren'Py 選遊戲根目錄。不要選到只包含某個存檔的子資料夾。
 4. 選完且類型符合後，工具會直接進入對應的建立流程。
 5. 確認翻譯方向後，選擇專案檔要存在哪裡。預設在遊戲資料夾旁邊；改選別的資料夾會記住。既有檔案不會被覆蓋，也不能存進遊戲資料夾裡面。
 
@@ -188,7 +188,7 @@ API 自動翻譯的連線重試預設關閉。可設 0–10 次、間隔 1–600
 
 ## 6. 引擎分流與輸入準備
 
-先用下表判斷路線，再在建立視窗選對應類型：MTool／Translator++ 選檔案，Unity／Ren'Py 選遊戲根目錄。選錯類型會被拒絕。
+先用下表判斷路線，再在建立視窗選對應類型：MTool／Translator++／Flash SWF 選檔案，Unity／Ren'Py 選遊戲根目錄。選錯類型會被拒絕。
 
 | 來源 | 建立專案時選什麼 | 基本輸出／安裝 | 重要限制 |
 |---|---|---|---|
@@ -198,6 +198,7 @@ API 自動翻譯的連線重試預設關閉。可設 0–10 次、間隔 1–600
 | Unity Mono 靜態修補 | 工具顯示可驗證的 Mono 目標 | 受保護的目標資源檔 | 進階且會寫入 `*_Data`，需要明確確認與 pristine 備份 |
 | Translator++ `.trans` | 選擇 `.trans` 專案檔 | 輸出新的 `_translated.trans` | 回寫遊戲由 Translator++ 完成；原 `.trans` 不變 |
 | MTool JSON | 選擇 `ManualTransFile.json` | `<遊戲>_translated.json` | 只改 JSON 值；原始 JSON 不變 |
+| Flash SWF | 選擇遊戲的 `.exe` 或 `.swf` | 你命名的翻譯版副本 | 只支援 ActionScript 3；原始檔不變 |
 
 ### 6.1 Ren'Py
 
@@ -217,6 +218,22 @@ Naninovel 直接模式只用於 IL2CPP x64 遊戲；其他 Naninovel 遊戲（�
 
 RPG Maker 通常優先使用 Translator++ `.trans`，因為它能保留完整 `data/*.json` 欄位；若遊戲大量依賴執行期名字替換，才考慮 MTool。Translator++ 流程是：在 Translator++ 建立並保存 `.trans` → 用本工具翻譯 → 輸出 `_translated.trans` → 回到 Translator++ 的「Export Project」→「Export to Folder」寫回遊戲。MTool 流程是：建立專案 → 翻譯並標 V → 按工具列輸出 MTool JSON；兩者的來源檔都不會被本工具覆寫。
 
+### 6.5 Flash SWF
+
+支援 ActionScript 3 的 `.swf`，以及把 Flash Player 包在一起的 projector `.exe`。不支援 ActionScript 1／2、加密或混淆過的檔案，以及 `.exe` 只負責載入其他 SWF 的遊戲。
+
+1. 建立專案時選「Flash SWF」，再選遊戲的 `.exe` 或 `.swf`。
+2. 翻譯、審核，把確定的列標 V。
+3. 按工具列的「輸出翻譯版 SWF」，選檔名後儲存。
+4. 開啟輸出的副本測試。
+
+輸出時需要原始檔，所以請保留它，也不要改動內容；原始檔不會被修改。使用前請注意：
+
+- 畫成圖片或圖形的文字，以及部分固定的選單文字，無法抽取，會保留原文。
+- 遊戲程式會拿來比對的文字會自動標成 I。翻譯它們可能讓遊戲判斷出錯，確定需要時再自行取消。
+- 遊戲字型缺字時，工具會把內建的 jf open 粉圓字形補進副本。韓文與部分簡體中文會改用 Windows 系統字型，此時旋轉擺放的文字不會顯示，太窄的文字框可能被截掉。
+- Flash 存檔可能綁定檔案的路徑與檔名，翻譯版不一定找得到舊存檔。
+
 ## 7. 安裝到自己的遊戲
 
 安裝前先關閉遊戲，備份你自己的存檔與重要設定，並閱讀安裝摘要。只有 V 項目會輸出；藍色未確認、X 與 I 都會保留原文。
@@ -225,6 +242,7 @@ RPG Maker 通常優先使用 Translator++ `.trans`，因為它能保留完整 `d
 - 一般 Unity／XUAT 預設只寫根目錄 sidecar、設定與必要 runtime，不寫 `*_Data`。
 - Naninovel 直接模式與 Mono 靜態修補會明確列出 `*_Data` 寫入，必須逐次確認。
 - MTool 顯示「輸出 MTool JSON」而不是寫入遊戲；Translator++ 顯示輸出新 `.trans`，回寫由 Translator++ 完成。
+- Flash SWF 顯示「輸出翻譯版 SWF」，會另存一份翻譯版副本，不寫入原始檔。
 
 安裝完成後先看成功摘要與備份位置，再啟動遊戲測試一段短文字。若遊戲更新導致 baseline／hash 不一致，請不要強行覆寫；重新建立專案通常比把翻譯套到不同版本安全。
 

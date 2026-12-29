@@ -29,7 +29,7 @@ This section is the full beginner path: create a project, translate batches manu
 
 1. Extract the official ZIP and run the versioned EXE.
 2. Click the create-project toolbar button, or open **File → Create Project from Game…**.
-3. Choose the project type first: MTool (`ManualTransFile.json`), Translator++ (`.trans`), Unity, or Ren'Py. For games, select the game root — not a save-game subfolder.
+3. Choose the project type first: MTool (`ManualTransFile.json`), Translator++ (`.trans`), Flash SWF (the game's `.exe` or `.swf`), Unity, or Ren'Py. For Unity and Ren'Py, select the game root — not a save-game subfolder.
 4. After a matching file or folder is chosen, the tool starts that type's create flow immediately.
 5. After confirming the translation direction, choose where to save the project file. The default is next to the game folder; a different folder is remembered. Existing files are never overwritten, and the project cannot be saved inside the game folder.
 
@@ -188,7 +188,7 @@ Use the context/source/translation filters at the top to narrow the current rang
 
 ## 6. Engine routing and input preparation
 
-Use this table to choose a route, then pick that type in the create dialog: MTool/Translator++ take a file; Unity/Ren'Py take the game root. A mismatched type is rejected.
+Use this table to choose a route, then pick that type in the create dialog: MTool, Translator++, and Flash SWF take a file; Unity/Ren'Py take the game root. A mismatched type is rejected.
 
 | Source | Create project from | Basic output/install | Important boundary |
 |---|---|---|---|
@@ -198,6 +198,7 @@ Use this table to choose a route, then pick that type in the create dialog: MToo
 | Unity Mono static patch | A folder with a verified Mono target | Protected target resource files | Advanced, writes `*_Data`, and requires consent plus a pristine backup |
 | Translator++ `.trans` | A chosen `.trans` project file | A new `_translated.trans` file | Translator++ writes the game; the source `.trans` stays unchanged |
 | MTool JSON | A chosen `ManualTransFile.json` | `<Game>_translated.json` | Only JSON values are changed; the source JSON stays unchanged |
+| Flash SWF | The game's `.exe` or `.swf` | A translated copy with a name you choose | ActionScript 3 only; the original file stays unchanged |
 
 ### 6.1 Ren'Py
 
@@ -217,6 +218,22 @@ Naninovel direct mode is used only for IL2CPP x64 games; other Naninovel games, 
 
 For RPG Maker, Translator++ `.trans` is usually preferred because it preserves complete `data/*.json` fields. Consider MTool when a game heavily relies on runtime name replacement. Translator++ flow: create and save a `.trans` in Translator++ → translate here → export `_translated.trans` → in Translator++, use **Export Project → Export to Folder** to write the game. MTool flow: create a project → translate and mark V → use the toolbar export action. The source file is not overwritten by this tool in either route.
 
+### 6.5 Flash SWF
+
+Supported: ActionScript 3 `.swf` files and projector `.exe` files, which bundle the game with Flash Player. Not supported: ActionScript 1/2, encrypted or obfuscated files, and games whose `.exe` only loads other SWF files.
+
+1. When you create the project, choose **Flash SWF** and then the game's `.exe` or `.swf`.
+2. Translate, review, and mark the confirmed rows V.
+3. Click **Export Translated SWF** on the toolbar, choose a file name, and save.
+4. Open the exported copy and test it.
+
+The export needs the original file, so keep it and do not change it. The tool never modifies it. Before you start, note that:
+
+- Text drawn as images or shapes, and some fixed menu text, cannot be extracted and stays in the original language.
+- Text that the game's code compares is marked I automatically. Translating it can break the game's logic; clear the mark only when you are sure.
+- When the game's fonts lack characters, the tool adds glyphs from the bundled jf open 粉圓 (jf-openhuninn) font to the copy. Korean and some Simplified Chinese text uses Windows system fonts instead; rotated text is then not shown, and narrow text boxes may cut text off.
+- Flash saves can depend on the file's path and name, so the translated copy may not find your old saves.
+
 ## 7. Install to your own game
 
 Close the game before installing, back up saves and important settings, and read the installation summary. Only V entries are output; unconfirmed, X, and I entries keep the original text.
@@ -225,6 +242,7 @@ Close the game before installing, back up saves and important settings, and read
 - Standard Unity/XUAT normally writes only sidecars, configuration, and confirmed runtime dependencies, not `*_Data`.
 - Naninovel direct mode and Mono static patching explicitly list `*_Data` writes and require confirmation each time.
 - MTool shows **Export MTool JSON** rather than writing the game; Translator++ exports a new `.trans` and performs the game write itself.
+- Flash SWF shows **Export Translated SWF** and saves a separate translated copy; the original file is not written.
 
 Read the success summary and backup location before launching a short test. If a game update causes a baseline or hash mismatch, do not force an overwrite; recreate the project for the new version and import only translations you can re-confirm.
 
